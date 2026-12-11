@@ -175,11 +175,6 @@
         }
       }
     },
-    "pro": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid"
-      }
-    },
     "relitti_proposti": {
       ".read": "auth != null && root.child('moderatori').child(auth.uid).val() === true",
       "$uid": {

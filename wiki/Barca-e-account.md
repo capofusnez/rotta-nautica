@@ -35,15 +35,9 @@ In **Barche con Rotta Nautica** accedi con Google. L'accesso serve per:
 
 Quando la condivisione è accesa, gli altri vedono il nome che scegli, il tipo di mezzo, la posizione, la rotta e la velocità. La posizione condivisa si cancella quando chiudi l'app.
 
-## Versione senza pubblicità
+## Gratuita e senza pubblicità
 
-Nell'app Android compare un piccolo banner pubblicitario solo mentre è aperto un menu, mai sulla carta durante la navigazione. Sul sito non c'è pubblicità.
-
-Nel riquadro **Rotta Nautica senza pubblicità** puoi toglierla:
-- **per sempre**, con un acquisto unico;
-- **per un anno**, con un abbonamento.
-
-Il pagamento è gestito da Stripe. La versione senza pubblicità vale su tutti i dispositivi con lo stesso account Google e si attiva da sola pochi secondi dopo il pagamento.
+Rotta Nautica è gratuita: niente annunci e niente acquisti, sul sito e nell'app Android.
 
 ## Condizioni d'uso e privacy
 

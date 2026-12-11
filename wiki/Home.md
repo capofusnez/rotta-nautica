@@ -15,7 +15,7 @@ Benvenuto nella guida di **Rotta Nautica**, il navigatore per la barca da diport
 | [[Punti di interesse]] | I tuoi punti, marine e distributori, zone di pesca, fonde, aree protette, relitti |
 | [[Check-list]] | Liste di controllo, ore motore e manutenzione |
 | [[Community e moderazione]] | Recensioni, punti condivisi, relitti segnalati, moderatori |
-| [[Barca e account]] | Mezzo e patente, accesso Google, flotta, versione senza pubblicità |
+| [[Barca e account]] | Mezzo e patente, accesso Google, flotta, privacy |
 | [[Domande frequenti]] | Problemi comuni e come risolverli |
 
 ## Lo schermo in breve

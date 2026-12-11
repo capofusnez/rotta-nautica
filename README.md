@@ -115,7 +115,7 @@ Rotta Nautica è un **aiuto alla navigazione**. Non sostituisce:
 - Segnali, canali, marine e relitti: [OpenStreetMap](https://www.openstreetmap.org/) / [OpenSeaMap](https://www.openseamap.org/).
 - Profondità: [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry). Satellite: Esri World Imagery.
 - Meteo e mare: [Open-Meteo](https://open-meteo.com/). Ricerca luoghi: [Nominatim](https://nominatim.openstreetmap.org/).
-- Account e community: Google Firebase. Pagamenti della versione senza pubblicità: Stripe. Pubblicità nell'APK: Google AdMob.
+- Account e community: Google Firebase. L'app è gratuita, senza pubblicità e senza acquisti.
 - Libreria cartografica: [Leaflet](https://leafletjs.com/).
 
 ## Per chi sviluppa
@@ -131,17 +131,15 @@ Rotta Nautica è un **aiuto alla navigazione**. Non sostituisce:
   - `ricerca-relitti.js`: ricerca automatica delle notizie sui relitti (Wikipedia);
   - `checklist.js` e `catalogo.js`: check-list e catalogo;
   - `aiuto.js`: avvio, privacy e spiegazioni;
-  - `pubblicita.js`: pubblicità e versione Pro.
 
 **Azioni GitHub** (cartella `.github/workflows`)
-- `apk.yml` costruisce l'APK con Capacitor. Con **Run workflow** e il nome della release (es. `V1.8.0`) la pubblica, con la descrizione presa da `release/V1.8.0.md`.
+- `apk.yml` costruisce l'APK con Capacitor, solo quando lo avvii a mano. Con **Run workflow** e il nome della release (es. `V1.8.0`) la pubblica, con la descrizione presa da `release/V1.8.0.md`.
 - `nautica.yml` aggiorna i dati nautici e i relitti.
 - `terra.yml` crea la carta di base per l'uso senza rete (cartella `terra/`).
 - `poi.yml` aggiorna punti di fonda, aree marine protette, marine e distributori.
-- `functions.yml` pubblica la funzione Firebase dei pagamenti e le regole del database (`database.rules.json`).
+- `regole.yml` pubblica le regole del database Firebase (`database.rules.json`).
 - `diagnostica.yml` conta i dati della community.
 
-Versione senza pubblicità e pubblicità: vedi [PRO.md](PRO.md).
 
 **Prove:** `cd tools && node test_rotta.js` prova il calcolo della rotta.
 

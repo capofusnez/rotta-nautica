@@ -1,0 +1,34 @@
+# Pubblica le regole del database Firebase (database.rules.json).
+# Si avvia a mano: Actions → Pubblica regole Firebase → Run workflow.
+# Con "pulizia" cancella anche, una volta sola, quello che serviva alla versione a pagamento tolta nella V1.9.0:
+# la funzione dei pagamenti stripeWebhook e il nodo "pro" del database.
+# Segreto del repository: FIREBASE_SERVICE_ACCOUNT (chiave JSON di un account di servizio del progetto rotta-nautica).
+name: Pubblica regole Firebase
+
+on:
+  workflow_dispatch:
+    inputs:
+      pulizia:
+        description: 'Cancella anche la funzione dei pagamenti e il nodo pro'
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Accesso a Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Pubblica le regole
+        run: npx --yes firebase-tools@14 deploy --only database --project rotta-nautica --non-interactive --force
+      - name: Pulizia della versione a pagamento
+        if: inputs.pulizia
+        run: |
+          npx --yes firebase-tools@14 functions:delete stripeWebhook --region europe-west1 --project rotta-nautica --force || echo "Funzione già cancellata"
+          npx --yes firebase-tools@14 database:remove /pro --project rotta-nautica --instance rotta-nautica-default-rtdb --force || true
