@@ -15,7 +15,7 @@
 
   const F = {
     available: !!(CFG.apiKey && CFG.databaseURL && CFG.projectId && CFG.appId),
-    user: null, sharing: false, error: null, loading: false, isMod: false, pro: null
+    user: null, sharing: false, error: null, loading: false, isMod: false
   };
   let fb = null, loadP = null, auth = null, db = null, offset = 0, unsub = [], lastSent = null, meRef = null, cur = null;
   let poiCb = null, poiUnsub = null, modUnsub = null;
@@ -142,7 +142,6 @@
   F.dbRemove = path => { if (!fb || !F.user) return Promise.reject(new Error('Serve l\'accesso con Google')); return fb.d.remove(fb.d.ref(db, path)); };
   F.dbWatch = (path, cb) => { if (!fb || !F.user) return () => {}; return fb.d.onValue(fb.d.ref(db, path), s => cb(s.val()), () => cb(null)); };
   F.stamp = () => fb ? fb.d.serverTimestamp() : Date.now();
-  /* Pro attivo: acquisto unico o attivato a mano (per sempre), abbonamento fino alla data di scadenza */
   /* all'avvio: se l'accesso era già stato fatto, si ricollega da solo */
   F.init = wasIn => { if (F.available && (wasIn || redirPending())) load().catch(() => {}); };
   /* si chiama quando compare il tasto "Accedi con Google": scarica Firebase prima del tocco */
